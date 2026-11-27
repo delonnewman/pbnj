@@ -26,7 +26,7 @@
   (let [base
         #:route{:path path
                 :methods (if (set? via) via (set [via]))
-                :formats formats}
+                :formats (if (set? formats) formats (set [formats]))}
         base (if name (assoc base :route/name name) base)]
     (if-let [src to]
       (assoc base :route/src src)
