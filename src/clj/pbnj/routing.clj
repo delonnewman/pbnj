@@ -10,12 +10,11 @@
   (let [base
         #:route{:path path
                 :methods (if (set? via) via (set [via]))
-                :formats formats}]
-    (if name
-      (assoc base :route/name name)
-      (if-let [src to]
-        (assoc base :route/src src)
-        (throw (ex-info "invalid route :to is required" (assoc options :path path)))))))
+                :formats formats}
+        base (if name (assoc base :route/name name) base)]
+    (if-let [src to]
+      (assoc base :route/src src)
+      (throw (ex-info "invalid route :to is required" (assoc options :path path))))))
 
 (comment
   (macroexpand '(router-form :get))
@@ -25,6 +24,8 @@
   )
 
 (defn route? [r]
+  "Return true if r is a map that contains
+   keys :route/path, :route/src, :route/methods and :route/formats"
   (and
    (map? r)
    (contains? r :route/path)
@@ -34,7 +35,10 @@
 
 (defn routes
   ([r] (if (route? r) (list r) r))
-  ([r & rs] (concat (routes r) rs)))
+  ([r & rs]
+   (if (route? r)
+     (conj rs r)
+     (concat r rs))))
 
 (defn resources
   ([key]
@@ -85,12 +89,14 @@
 (comment
   (resources :photos :recordings)
 
-  (resources :photos)
-  (resources :recordings)
+  (routes
+   (resources :photos)
+   (resources :recordings)
+   )
 
   (routes
-   (route "/" :name "root" :to #pbnj/path "welcome#index")
-   (route "/" :name "root" :to #pbnj/path "welcome#index" :via #{:post})
+   (route "/" :name "root" :to #path "welcome#index")
+   (route "/" :name "root" :to #path "welcome#index" :via #{:post})
    )
 
   (mapcat resources [:photos :recordings])
@@ -103,4 +109,9 @@
     (route "/entities" :name "entities" :to #pbnj/path "entities#list")
     (route "/entities/:entity_id" :name "entities" :to #pbnj/path "entities#show")
     (route "/entities/:entity_id" :name "entities" :to #pbnj/path "entities#update" :via :post))
+
+  (routes
+   (routes
+    (route "/" :to #path "images#show")
+    (route "/" :to #path "images#show")))
   )
