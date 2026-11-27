@@ -2,6 +2,7 @@
   (:refer-clojure :exclude [get])
   (:require [pbnj.paths :as path :refer [path]]))
 
+
 (defn route
   [path
    & {:keys [name to via formats]
@@ -32,12 +33,6 @@
       (assoc base :route/src src)
       (throw (ex-info "invalid route :to is required" (assoc options :path path))))))
 
-(comment
-  (macroexpand '(router-form :get))
-  (route "/" :via #{:get} :to #path "welcome#index" :name "hey")
-
-  (route "/" :to #path "welcom#index")
-  )
 
 (defn route? [r]
   "Return true if r is a map that contains
@@ -49,12 +44,14 @@
    (contains? r :route/methods)
    (contains? r :route/formats)))
 
+
 (defn routes
   ([r] (if (route? r) (list r) r))
   ([r & rs]
    (if (route? r)
      (conj rs r)
      (concat r rs))))
+
 
 (defn resources
   ([key]
