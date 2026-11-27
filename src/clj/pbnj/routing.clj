@@ -7,6 +7,22 @@
    & {:keys [name to via formats]
       :or {via #{:get} formats #{:html}}
       :as options}]
+  "Build a route map from a path and the required key :to,
+   and the optional keys :name, :via and :formats.
+
+   Keys:
+    - :to (required) the routed path
+    - :name (optional)
+    - :via (optional) a keyword or a set of keywords that
+        represent HTTP methods (e.g. :get, :post, :put, :delete, ...)
+        the default value is #{:get}
+    - :formats (optional) a keyword or a set of keywords that
+        represent data formats the default value is #{:html}
+
+   Examples:
+
+   (route \"/\" :to #path \"welcome#index\")
+   (route \"/\" :to #path \"welcome#index\" :name \"root\")"
   (let [base
         #:route{:path path
                 :methods (if (set? via) via (set [via]))
