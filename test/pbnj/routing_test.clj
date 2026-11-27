@@ -8,7 +8,7 @@
           res #path "welcome#index"
           subject (r/route path :to res)]
       (is (= path (subject :route/path)))
-      (is (= res (subject :route/src)))
+      (is (= res (subject :route/resource)))
       (is (= #{:get} (subject :route/methods)))
       (is (= #{:html} (subject :route/formats)))))
   (testing ":formats set"

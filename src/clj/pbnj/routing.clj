@@ -29,18 +29,18 @@
                 :methods (if (set? via) via (set [via]))
                 :formats (if (set? formats) formats (set [formats]))}
         base (if name (assoc base :route/name name) base)]
-    (if-let [src to]
-      (assoc base :route/src src)
+    (if-let [res to]
+      (assoc base :route/resource res)
       (throw (ex-info "invalid route :to is required" (assoc options :path path))))))
 
 
 (defn route? [r]
   "Return true if r is a map that contains
-   keys :route/path, :route/src, :route/methods and :route/formats"
+   keys :route/path, :route/resource, :route/methods and :route/formats"
   (and
    (map? r)
    (contains? r :route/path)
-   (contains? r :route/src)
+   (contains? r :route/resource)
    (contains? r :route/methods)
    (contains? r :route/formats)))
 
