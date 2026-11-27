@@ -2,7 +2,7 @@
   (:require [pbnj.routing :as r]
             [clojure.test :refer :all]))
 
-(deftest route
+(deftest route-test
   (testing "required arguments"
     (let [path "/"
           res #path "welcome#index"
