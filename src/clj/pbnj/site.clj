@@ -15,4 +15,4 @@
            {}
            (edn/read-string (slurp base))))))))
 
-(defn build [site])
+(defn build [site] site)
