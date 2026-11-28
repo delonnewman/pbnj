@@ -58,15 +58,18 @@
 (defn method? [obj msg]
   (fn? (find-method obj msg)))
 
+(defn- list-msg-name [msg]
+  (let [tag (first msg)]
+    (if (symbol? tag)
+      (keyword (name tag))
+      tag)))
+
 (defn message-name [msg]
   (cond
     (keyword? msg) msg
     (symbol? msg) (keyword (name msg))
     (vector? msg) (msg 0)
-    (list? msg) (let [tag (first msg)]
-                  (if (symbol? tag)
-                    (keyword (name tag))
-                    tag))
+    (list? msg) (list-msg-name msg)
     :else (throw (ex-info (str "Invalid message: " (pr-str msg)) {:msg msg}))))
 
 (defn message-args [msg]
@@ -91,9 +94,9 @@
 (defmacro send [obj msg]
   `(send-message ~obj (quote ~msg)))
 
-(defn clone [^Head obj & {:keys [name version]
-                          :or {name @(.name obj)
-                               version (.version obj)}}]
+(defn clone
+  [^Head obj & {:keys [name version]
+                :or {name @(.name obj) version (.version obj)}}]
   (head :version version
         :name name
         :methods (atom @(.methods obj) :validator map?)
@@ -165,6 +168,14 @@
   [^Head this name]
   (this [:set! name (basis [:clone :name name :version (.version this)])])
   this)
+
+(root [:name= "PBNJ"])
+(root :name)
+(root :id)
+(root '(<< "welcome/index"))
+(root '(get "welcome/index"))
+((root '(get "welcome/index")) '(set! :title "Welcome!"))
+((root '(get "welcome/index")) :attributes)
 
 (comment
   (root [:get "welcome/index"])

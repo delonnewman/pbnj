@@ -9,13 +9,14 @@
    (assoc
     :site/routes
     (r/routes
-     (r/get "/" :to #path "contacts#new")
-     (r/post "/" :to #path "contacts#create")))))
+     (r/route "/" :to #path "contacts#new" :via :get)
+     (r/route "/" :to #path "contacts#create" :via :post)))))
 
-(defn build []
+(defn build [& _]
   (s/build site))
 
 (comment
   *file*
   site
+  (build)
   )
